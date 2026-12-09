@@ -1,0 +1,18 @@
+# 1. Create a project folder and download the taxi archive
+mkdir -p "/tmp/${USER}_nyc_taxi"
+cd "/tmp/${USER}_nyc_taxi"
+wget -c https://archive.org/download/nycTaxiTripData2013/trip_data.7z
+
+# 2. Set up 7-Zip and extract the January 2013 CSV
+wget https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz
+mkdir -p 7zip
+tar -xJf 7z2606-linux-x64.tar.xz -C 7zip
+
+./7zip/7zz l trip_data.7z
+./7zip/7zz x trip_data.7z trip_data_1.csv -otrip_csv
+ls -lh trip_csv/trip_data_1.csv
+
+# 3. Upload the January CSV to HDFS and confirm it is there
+hdfs dfs -mkdir -p "/user/${USER}/nyc_taxi/raw"
+hdfs dfs -put trip_csv/trip_data_1.csv "/user/${USER}/nyc_taxi/raw/"
+hdfs dfs -ls -h "/user/${USER}/nyc_taxi/raw"

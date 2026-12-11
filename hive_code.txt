@@ -1,0 +1,31 @@
+NYC taxi data, January 2013
+Run after uploading trip_data_1.csv to HDFS.
+
+
+CREATE EXTERNAL TABLE IF NOT EXISTS nyc_taxi_raw (
+    medallion STRING,
+    hack_license STRING,
+    vendor_id STRING,
+    rate_code STRING,
+    store_and_fwd_flag STRING,
+    pickup_datetime STRING,
+    dropoff_datetime STRING,
+    passenger_count STRING,
+    trip_time_in_secs STRING,
+    trip_distance STRING,
+    pickup_longitude STRING,
+    pickup_latitude STRING,
+    dropoff_longitude STRING,
+    dropoff_latitude STRING
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+STORED AS TEXTFILE
+LOCATION '/user/rrinco11/nyc_taxi/raw'
+TBLPROPERTIES ('skip.header.line.count'='1');
+
+SELECT *
+FROM nyc_taxi_raw
+LIMIT 5;
+
+DESCRIBE FORMATTED nyc_taxi_raw;
